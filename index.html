@@ -214,7 +214,7 @@ function main() {
     { price:480, aOff:11, bOff:10, y:5.0,  h:4 },
     { price:380, aOff:18, bOff:16, y:9.0,  h:4 },
   ];
-  const repByTier = {}; const sideRep = {};
+  const repByTier = {}; let sideRep = null;
   function angDiff(a,b){ return Math.atan2(Math.sin(a-b), Math.cos(a-b)); }
 
   ringDefs.forEach(rd=>{
@@ -247,7 +247,7 @@ function main() {
       if (!bestSide || dSide < bestSide.d) bestSide = { m, d:dSide };
     }
     repByTier[rd.price] = bestStraight.m;
-    if (!sideRep.m) sideRep = bestSide;
+    if (!sideRep || (bestSide && bestSide.d < sideRep.d)) sideRep = bestSide;
   });
 
   // 屋顶环（白色膜结构边）
