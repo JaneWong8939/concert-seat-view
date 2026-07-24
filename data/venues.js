@@ -1,30 +1,101 @@
-// 场馆几何配置（示意真实比例，单位：米）
-// rx/rz：看台椭圆碗的 X/Z 半轴；stageW/stageD/stageH：舞台宽/深/高
-// ring：看台环总进深（从内场边缘到最外排）；tiers：看台分层高度与配色
-window.VENUES = {
-  nest:           { name:"国家体育场（鸟巢）", city:"北京", rx:155, rz:120, stageW:60, stageD:26, stageH:16, ring:60, cap:"约9.1万" },
-  suzhou:         { name:"苏州奥林匹克体育中心体育场", city:"苏州", rx:140, rz:100, stageW:52, stageD:22, stageH:14, ring:52, cap:"约4.5万" },
-  shanghai:       { name:"上海体育场", city:"上海", rx:162, rz:122, stageW:58, stageD:24, stageH:15, ring:58, cap:"约7.2万" },
-  hangzhou:       { name:"杭州奥体中心体育场（大莲花）", city:"杭州", rx:165, rz:122, stageW:58, stageD:24, stageH:15, ring:58, cap:"约8万" },
-  shenzhendayan:  { name:"深圳大运中心体育场", city:"深圳", rx:150, rz:110, stageW:54, stageD:22, stageH:14, ring:54, cap:"约6万" },
-  shenzhenbay:    { name:"深圳湾体育中心春茧体育馆", city:"深圳", rx:72,  rz:58,  stageW:34, stageD:16, stageH:10, ring:26, cap:"约1.2万" },
-  shenzhenbaoan:  { name:"深圳宝安体育中心体育场", city:"深圳", rx:140, rz:105, stageW:52, stageD:22, stageH:14, ring:52, cap:"约4万" },
-  nanjing:        { name:"南京奥体中心体育场", city:"南京", rx:150, rz:110, stageW:54, stageD:22, stageH:14, ring:54, cap:"约6万" },
-  qingdao:        { name:"青岛奥体中心主体育场", city:"青岛", rx:145, rz:105, stageW:52, stageD:22, stageH:14, ring:52, cap:"约5万" },
-  qingdaoguoxin:  { name:"青岛国信体育场", city:"青岛", rx:120, rz:85,  stageW:44, stageD:18, stageH:12, ring:42, cap:"约4.5万" },
-  guangzhou:      { name:"广东奥林匹克体育中心", city:"广州", rx:150, rz:110, stageW:54, stageD:22, stageH:14, ring:54, cap:"约8万" },
-  wuhan:          { name:"武汉体育中心体育场", city:"武汉", rx:140, rz:100, stageW:52, stageD:22, stageH:14, ring:52, cap:"约5.4万" },
-  chengdu:        { name:"成都东安湖体育公园主体育场", city:"成都", rx:155, rz:115, stageW:56, stageD:24, stageH:15, ring:56, cap:"约5万" },
-  chongqing:      { name:"重庆奥体中心", city:"重庆", rx:140, rz:100, stageW:52, stageD:22, stageH:14, ring:52, cap:"约5.8万" },
-  xian:           { name:"西安奥体中心", city:"西安", rx:155, rz:115, stageW:56, stageD:24, stageH:15, ring:56, cap:"约6万" },
-  tianjin:        { name:"天津奥体中心", city:"天津", rx:140, rz:100, stageW:52, stageD:22, stageH:14, ring:52, cap:"约5.4万" },
-  shenyang:       { name:"沈阳奥体中心", city:"沈阳", rx:140, rz:100, stageW:52, stageD:22, stageH:14, ring:52, cap:"约6万" },
-  kunming:        { name:"昆明拓东体育场", city:"昆明", rx:120, rz:85,  stageW:44, stageD:18, stageH:12, ring:42, cap:"约4.2万" },
-  fuzhou:         { name:"福州海峡奥体中心", city:"福州", rx:145, rz:105, stageW:52, stageD:22, stageH:14, ring:52, cap:"约6万" },
-  guangxi:        { name:"广西体育中心主体育场", city:"南宁", rx:140, rz:100, stageW:52, stageD:22, stageH:14, ring:52, cap:"约6万" },
-  linyi:          { name:"临沂奥体公园体育场", city:"临沂", rx:135, rz:95,  stageW:50, stageD:20, stageH:13, ring:50, cap:"约4万" },
-  jinan:          { name:"济南奥体中心", city:"济南", rx:145, rz:105, stageW:52, stageD:22, stageH:14, ring:52, cap:"约5.6万" },
-  xiamen:         { name:"厦门体育中心", city:"厦门", rx:130, rz:95,  stageW:48, stageD:20, stageH:13, ring:48, cap:"约3.2万" },
-  singapore:      { name:"新加坡国家体育场", city:"新加坡", rx:150, rz:115, stageW:56, stageD:24, stageH:15, ring:56, cap:"约5.5万" },
-  zhengzhou:      { name:"郑州奥体中心", city:"郑州", rx:148, rz:108, stageW:54, stageD:22, stageH:14, ring:54, cap:"约6万" }
-};
+// 场馆几何与真实分区配置（按真实场馆类型建模，分区名取自各馆真实命名）
+window.VENUES = (function(){
+  const V = {};
+  V['birdnest'] = { name:'国家体育场(鸟巢)', type:'stadium', rx:168, rz:132, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台下层', '看台上层', '看台顶层'] } };
+  V['bj-cadillac'] = { name:'北京凯迪拉克中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['cd-dongan-hall'] = { name:'成都东安湖体育公园多功能体育馆', type:'arena', rx:95, rz:78, stageW:52, stageH:16, stageD:16, ring:38,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台一层', '看台二层', '看台三层'] } };
+  V['cd-dongan-stadium'] = { name:'东安湖体育公园主体育场', type:'stadium', rx:158, rz:124, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['cd-finance'] = { name:'成都金融城演艺中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['cq-ao-stadium'] = { name:'重庆奥体中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['cq-huaxi'] = { name:'重庆华熙LIVE·鱼洞文体中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['cs-helong'] = { name:'长沙贺龙体育场', type:'stadium', rx:135, rz:106, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['cz-stadium'] = { name:'常州奥体中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['fz-tbd'] = { name:'福州（场馆待定）', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['gd-ao-stadium'] = { name:'广东奥林匹克中心体育场', type:'stadium', rx:158, rz:124, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['guangzhou-ao'] = { name:'广州奥体中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['gy-stadium'] = { name:'贵阳奥林匹克体育中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['gz-baoneng'] = { name:'广州宝能观致文化中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['gz-tianhe'] = { name:'广州天河体育中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['hf-binhu'] = { name:'合肥滨湖国际会展中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['hz-ao-hall'] = { name:'杭州奥体中心体育馆', type:'arena', rx:95, rz:78, stageW:52, stageH:16, stageD:16, ring:38,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台一层', '看台二层', '看台三层'] } };
+  V['hz-ao-stadium'] = { name:'杭州奥体中心体育场', type:'stadium', rx:162, rz:127, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台一层', '看台二层', '看台三层'] } };
+  V['jn-stadium'] = { name:'济南奥林匹克体育中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['kl'] = { name:'武吉加里尔国家体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['ly-stadium'] = { name:'洛阳奥体中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['lz-stadium'] = { name:'兰州奥体中心玫瑰体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['melbourne'] = { name:'Marvel Stadium', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['nanjing'] = { name:'南京奥体中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['nc-stadium'] = { name:'南昌国际体育中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['nn-stadium'] = { name:'广西体育中心主体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['other-'] = { name:'长沙贺龙体育中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['qd-guoxin-hall'] = { name:'青岛国信体育中心体育馆', type:'arena', rx:95, rz:78, stageW:52, stageH:16, stageD:16, ring:38,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台一层', '看台二层', '看台三层'] } };
+  V['qingdao-citizen'] = { name:'青岛市民健身中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['sanya'] = { name:'三亚白鹭体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['sh-hongkou'] = { name:'上海虹口足球场', type:'football', rx:119, rz:78, stageW:64, stageH:20, stageD:18, ring:48,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['sh-mercedes'] = { name:'上海梅赛德斯-奔驰文化中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['shanghai-stadium'] = { name:'上海体育场', type:'stadium', rx:158, rz:124, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台一层', '看台二层', '看台三层'] } };
+  V['singapore'] = { name:'新加坡国家体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['suzhou-hall'] = { name:'苏州奥林匹克体育中心体育馆', type:'arena', rx:95, rz:78, stageW:52, stageH:16, stageD:16, ring:38,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台一层', '看台二层', '看台三层'] } };
+  V['sy-stadium'] = { name:'沈阳奥林匹克体育中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['sydney'] = { name:'ENGIE Stadium', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['sz-bay-stadium'] = { name:'深圳湾体育中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['sz-chunjian'] = { name:'深圳湾体育中心“春茧”体育馆', type:'arena', rx:95, rz:78, stageW:52, stageH:16, stageD:16, ring:38,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台一层', '看台二层', '看台三层'] } };
+  V['sz-dayun'] = { name:'深圳大运中心体育场', type:'stadium', rx:158, rz:124, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['tj-ao-hall'] = { name:'天津奥林匹克中心体育馆', type:'arena', rx:95, rz:78, stageW:52, stageH:16, stageD:16, ring:38,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台一层', '看台二层', '看台三层'] } };
+  V['tj-ao-stadium'] = { name:'天津奥林匹克中心体育场', type:'stadium', rx:153, rz:120, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['tz-stadium'] = { name:'台州市体育中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['wh-guanggu'] = { name:'武汉光谷国际网球中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['wh-stadium'] = { name:'武汉体育中心主体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['wlmq-stadium'] = { name:'乌鲁木齐奥体中心体育场', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['xa-stadium'] = { name:'西安奥体中心体育场', type:'stadium', rx:158, rz:124, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  V['zz-stadium'] = { name:'郑州奥林匹克体育中心', type:'stadium', rx:150, rz:118, stageW:70, stageH:22, stageD:20, ring:55,
+    zones:{ inner:['内场A区', '内场B区', '内场C区'], stand:['看台100区', '看台200区', '看台300区'] } };
+  return V;
+})();

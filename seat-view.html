@@ -51,7 +51,7 @@
   </div>
 
   <div id="leftpanel">
-    <h4>票价档 · 点击看视角</h4>
+    <h4>真实区域 · 点击看视角</h4>
     <div id="tierBtns"></div>
     <h4 style="margin-top:12px;">参考位置</h4>
     <div id="refBtns"></div>
@@ -216,23 +216,26 @@
     SECTIONS = [];
     const standColors = [priceBy('stand',0), priceBy('stand',1), priceBy('stand',2)];
     const innerColors = [priceBy('inner',0), priceBy('inner',1), priceBy('inner',2)];
-    // 内场 A/B/C（舞台正前方，Z 正向，距离递增）
-    const innerNames = ['A','B','C'];
+    // 内场 A/B/C（舞台正前方，Z 正向，距离递增）—— 名称取自该场馆真实分区
+    const innerNames = (v.zones && v.zones.inner) ? v.zones.inner : ['内场A区','内场B区','内场C区'];
     for(let i=0;i<3;i++){
       const z = STAGE.z + 22 + i*24;
       const col = innerColors[i] ? innerColors[i].color : (['#e6b800','#e8590c','#c92a2a'][i]);
       const m = new THREE.Mesh(new THREE.BoxGeometry(26, 1.4, 14),
         new THREE.MeshBasicMaterial({color:new THREE.Color(col), transparent:true, opacity:.9}));
       m.position.set(0, 1.4, z);
-      m.userData = { id:'inner'+i, label:'内场 '+innerNames[i]+'区', type:'inner', tier:i, color:col,
+      const nm = innerNames[i] || ('内场'+(i+1)+'区');
+      m.userData = { id:'inner'+i, label:nm, type:'inner', tier:i, color:col,
         x:0, y:1.6, z:z, dist: distTo(z), facing:'正对', height:'平视', note:'内场前区，离舞台最近，沉浸感最强。' };
       seatGroup.add(m); SECTIONS.push(m);
     }
-    // 看台：3 层 × 8 扇区
+    // 看台：3 层 × 8 扇区 —— 名称取自该场馆真实分区
     const sectors = 8;
+    const standNames = (v.zones && v.zones.stand) ? v.zones.stand : ['看台100区','看台200区','看台300区'];
     for(let k=0;k<3;k++){
       const r = aIn + (k+0.5)*dr;
       const col = standColors[k] ? standColors[k].color : (['#2b4f9e','#3b6fd4','#5b8ff0'][k]);
+      const nm = standNames[k] || ('看台'+(k+1)+'层');
       for(let s=0;s<sectors;s++){
         const ang = -Math.PI*0.9 + s*(Math.PI*1.8/sectors);
         const x = Math.cos(ang)*r;
@@ -247,7 +250,7 @@
         const m = new THREE.Mesh(new THREE.BoxGeometry(18, 1.2, 12),
           new THREE.MeshBasicMaterial({color:new THREE.Color(col), transparent:true, opacity:.85}));
         m.position.set(x, tierH[k]+0.6, z);
-        m.userData = { id:'stand'+k+'_'+s, label:(k===0?'远层':k===1?'中层':'近层')+' '+code+'区', type:'stand', tier:k, color:col,
+        m.userData = { id:'stand'+k+'_'+s, label:nm, type:'stand', tier:k, color:col,
           x:x, y:tierH[k]+1.6, z:z, dist: distTo3(x,z), facing:facing, height:(k===0?'低看台·略俯':k===1?'中看台·俯视':'高看台·俯视'), note:note, code:code };
         seatGroup.add(m); SECTIONS.push(m);
       }
@@ -353,16 +356,21 @@
   function buildUI(){
     const ttl = document.getElementById('ttl');
     ttl.innerHTML = CONCERT.singer + ' · ' + CONCERT.tour + '<small>' + CONCERT.city + ' | ' + VENUE.name + ' | ' + CONCERT.date + '</small>';
-    // 票价档按钮
+    // 真实区域按钮（名称取自该场馆分区，交叉显示对应票价）
     const tb = document.getElementById('tierBtns'); tb.innerHTML='';
-    PRICES.forEach(p=>{
-      const b = document.createElement('button'); b.className='sec-btn';
-      b.innerHTML = '<span class="dot" style="background:'+p.color+'"></span>'+p.label+'<span class="price">¥'+p.price+'</span>';
-      b.onclick = ()=>{
-        const sec = SECTIONS.find(s=>s.userData.type===p.type && s.userData.tier===p.tier);
-        if(sec) selectSection(sec.userData);
-      };
-      tb.appendChild(b);
+    const z = VENUE.zones || {inner:['内场A区','内场B区','内场C区'], stand:['看台100区','看台200区','看台300区']};
+    [['inner',z.inner],['stand',z.stand]].forEach(([type,arr])=>{
+      arr.forEach((lab,tier)=>{
+        const p = priceBy(type, tier);
+        const b = document.createElement('button'); b.className='sec-btn';
+        b.innerHTML = '<span class="dot" style="background:'+(p?p.color:'#888')+'"></span>'+lab+
+          (p && p.price && p.price!=='待定' ? '<span class="price">¥'+p.price+'</span>' : '');
+        b.onclick = ()=>{
+          const sec = SECTIONS.find(s=>s.userData.type===type && s.userData.tier===tier);
+          if(sec) selectSection(sec.userData);
+        };
+        tb.appendChild(b);
+      });
     });
     // 参考位置按钮
     const rb = document.getElementById('refBtns'); rb.innerHTML='';

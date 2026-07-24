@@ -24,7 +24,8 @@
   /* singer card */
   .scard { background: #fff; border-radius: 16px; padding: 18px; cursor: pointer; box-shadow: 0 2px 10px rgba(30,50,90,.07); transition: .18s; border: 1px solid #eef1f6; display: flex; align-items: center; gap: 15px; }
   .scard:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(30,50,90,.16); border-color: #cfe0ff; }
-  .avatar { width: 58px; height: 58px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 800; letter-spacing: 0; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+  .avatar { width: 58px; height: 58px; border-radius: 50%; flex: none; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 800; letter-spacing: 0; box-shadow: 0 3px 10px rgba(0,0,0,.12); overflow: hidden; }
+  .avatar .avimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .sinfo { min-width: 0; }
   .sinfo .sname { font-size: 18px; font-weight: 800; }
   .sinfo .stheme { font-size: 12.5px; color: #8a93a6; margin-top: 4px; line-height: 1.45; }
@@ -103,6 +104,13 @@
   };
   function themeOf(name){ return SINGER_META[name] || "巡演进行中 · 抢票前先看好视野"; }
 
+  // 歌手 -> 头像文件 slug（将官方宣传海报 JPG 命名为 <slug>.jpg 放入 assets/avatars/ 即可自动显示）
+  const SINGER_SLUG = {
+    "周杰伦":"jay","林俊杰":"jj","陈奕迅":"eason","五月天":"mayday","薛之谦":"xue",
+    "邓紫棋":"gem","张杰":"zhangjie","李荣浩":"lironghao","汪苏泷":"wangsl","周深":"zhoushen",
+    "许嵩":"xusong","孙燕姿":"stefanie","华晨宇":"huachenyu","王源":"wangyuan","梁静茹":"fish","杨千嬅":"miriam"
+  };
+
   // 由歌手名生成头像配色（稳定、不依赖外部图片）
   function avatarColors(name){
     let h = 0; for(const ch of name) h = (h*31 + ch.charCodeAt(0)) % 360;
@@ -137,10 +145,11 @@
       const [c1] = [list[0]];
       const [lo,hi] = (()=>{ let L=1e9,H=0; list.forEach(c=>{const [a,b]=priceRange(c);L=Math.min(L,a);H=Math.max(H,b);}); return [L,H]; })();
       const [ca,cb] = avatarColors(name);
+      const slug = SINGER_SLUG[name] || name;
       const card = document.createElement('div');
       card.className = 'scard';
       card.innerHTML =
-        '<div class="avatar" style="background:linear-gradient(135deg,'+ca+','+cb+')">'+name.charAt(0)+'</div>'+
+        '<div class="avatar" style="background:linear-gradient(135deg,'+ca+','+cb+')"><img class="avimg" src="./assets/avatars/'+encodeURIComponent(slug)+'.jpg" alt="'+name+'" onerror="this.style.display=\'none\'">'+name.charAt(0)+'</div>'+
         '<div class="sinfo"><div class="sname">'+name+'</div>'+
         '<div class="stheme">'+themeOf(name)+'</div></div>'+
         '<div class="scount"><b>'+list.length+'</b><span>场演出</span></div>';
