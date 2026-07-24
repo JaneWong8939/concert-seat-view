@@ -7,52 +7,108 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: linear-gradient(180deg,#eaf0fb,#f5f7fb); color: #1c2433; min-height: 100vh; }
-  header { padding: 40px 20px 22px; text-align: center; }
+  header { padding: 40px 20px 18px; text-align: center; }
   header h1 { font-size: 27px; font-weight: 800; letter-spacing: -.5px; }
   header p { color: #6b7689; font-size: 14px; margin-top: 8px; }
   .controls { max-width: 920px; margin: 0 auto 26px; display: flex; gap: 12px; padding: 0 16px; flex-wrap: wrap; justify-content: center; }
   .controls input, .controls select { padding: 11px 14px; border: 1px solid #cfd8e6; border-radius: 10px; font-size: 14px; outline: none; background: #fff; }
   #search { width: 280px; }
   #city { width: 150px; }
-  .controls .count { align-self: center; color: #8a93a6; font-size: 13px; }
-  .grid { max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(258px,1fr)); gap: 16px; }
-  .card { background: #fff; border-radius: 16px; padding: 18px; cursor: pointer; box-shadow: 0 2px 10px rgba(30,50,90,.07); transition: .18s; border: 1px solid #eef1f6; position: relative; overflow: hidden; }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(30,50,90,.16); border-color: #cfe0ff; }
-  .card .singer { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .card .tour { font-size: 12.5px; color: #8a93a6; margin-top: 3px; min-height: 18px; }
-  .card .meta { font-size: 13px; color: #46506a; margin-top: 12px; line-height: 1.6; }
-  .card .meta b { color: #1c2433; }
-  .card .price { margin-top: 12px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .card .price .chip { font-size: 11px; padding: 3px 9px; border-radius: 20px; color: #fff; }
-  .card .go { position: absolute; right: 14px; bottom: 14px; font-size: 12px; color: #2b6cff; font-weight: 700; opacity: 0; transition: .18s; }
-  .card:hover .go { opacity: 1; }
+  #crumb { max-width: 1100px; margin: 0 auto; padding: 0 16px; display: none; align-items: center; gap: 10px; font-size: 14px; }
+  #crumb .back { cursor: pointer; color: #2b6cff; font-weight: 600; }
+  #crumb .sep { color: #aab3c5; }
+  #crumb .cur { font-weight: 700; }
+  .count { color: #8a93a6; font-size: 13px; align-self: center; }
+  .grid { max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 16px; }
+  .sgrid { max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; display: flex; flex-direction: column; gap: 14px; }
+  /* singer card */
+  .scard { background: #fff; border-radius: 16px; padding: 18px; cursor: pointer; box-shadow: 0 2px 10px rgba(30,50,90,.07); transition: .18s; border: 1px solid #eef1f6; display: flex; align-items: center; gap: 15px; }
+  .scard:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(30,50,90,.16); border-color: #cfe0ff; }
+  .avatar { width: 58px; height: 58px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 800; letter-spacing: 0; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+  .sinfo { min-width: 0; }
+  .sinfo .sname { font-size: 18px; font-weight: 800; }
+  .sinfo .stheme { font-size: 12.5px; color: #8a93a6; margin-top: 4px; line-height: 1.45; }
+  .scount { margin-left: auto; text-align: center; flex: none; }
+  .scount b { display: block; font-size: 20px; color: #2b6cff; }
+  .scount span { font-size: 11px; color: #98a3b8; }
+  /* concert card (level 2) */
+  .ccard { background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(30,50,90,.07); border: 1px solid #eef1f6; display: flex; align-items: center; gap: 16px; }
+  .ccard .cmain { min-width: 0; flex: 1; }
+  .ccard .ctour { font-size: 16px; font-weight: 800; }
+  .ccard .cmeta { font-size: 13px; color: #46506a; margin-top: 7px; line-height: 1.7; }
+  .ccard .cmeta b { color: #1c2433; }
+  .ccard .chips { margin-top: 9px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .ccard .chip { font-size: 11px; padding: 3px 9px; border-radius: 20px; color: #fff; }
+  .ccard .cgo { flex: none; padding: 10px 16px; background: #2b6cff; color: #fff; border: none; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .ccard .cgo:hover { background: #1a58e6; }
   .empty { text-align: center; color: #8a93a6; padding: 60px; grid-column: 1/-1; }
   footer { text-align: center; color: #9aa3b5; font-size: 12px; padding: 0 16px 40px; line-height: 1.7; }
-  .badge { font-size: 11px; background: #eaf2ff; color: #2b6cff; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
 </style>
 </head>
 <body>
   <header>
     <h1>🎤 演唱会座位视角查询</h1>
-    <p>搜歌手 · 选城市 · 点开看真实 1X 视野，抢票前先知道每个座位能看到啥</p>
+    <p>选歌手 · 挑场次 · 点开看真实 1X 视野，抢票前先知道每个座位能看到啥</p>
   </header>
 
-  <div class="controls">
+  <div class="controls" id="controls">
     <input id="search" placeholder="🔍 输入歌手姓名，如 周杰伦 / 薛之谦" />
     <select id="city"><option value="">全部城市</option></select>
     <span class="count" id="count"></span>
   </div>
 
+  <div id="crumb">
+    <span class="back" id="crumbBack">← 全部歌手</span>
+    <span class="sep">/</span>
+    <span class="cur" id="crumbCur"></span>
+    <span class="count" id="count2"></span>
+  </div>
+
   <div class="grid" id="grid"></div>
+  <div class="sgrid" id="sgrid" style="display:none;"></div>
 
   <footer id="foot"></footer>
 
   <script>
   let DATA = null;
   const grid = document.getElementById('grid');
+  const sgrid = document.getElementById('sgrid');
   const search = document.getElementById('search');
   const citySel = document.getElementById('city');
   const countEl = document.getElementById('count');
+  const controls = document.getElementById('controls');
+  const crumb = document.getElementById('crumb');
+  const crumbCur = document.getElementById('crumbCur');
+  const crumbBack = document.getElementById('crumbBack');
+  const count2 = document.getElementById('count2');
+
+  // 每个歌手的主题文案（找不到则用默认）
+  const SINGER_META = {
+    "周杰伦":"嘉年华 · 一代人的青春 BGM",
+    "林俊杰":"JJ20 · 圣所之外的浪漫现场",
+    "陈奕迅":"FEAR AND DREAMS · 故事感现场",
+    "五月天":"好好好想见到你 · 万人合唱的夜晚",
+    "薛之谦":"天外来物 · 段子手的真情",
+    "邓紫棋":"I AM GLORIA · 铁肺炸场",
+    "张杰":"未·LIVE · 星空下的高音",
+    "李荣浩":"黑马 · 节奏与真实的叙事",
+    "汪苏泷":"十倍·绝望·热爱 · 青春回流",
+    "周深":"9.29Hz · 天籁环绕",
+    "许嵩":"呼吸之野 · 词作人的浪漫",
+    "孙燕姿":"就在日落以后 · 回忆杀现场",
+    "华晨宇":"火星演唱会 · 极致舞台美学",
+    "王源":"客厅狂欢 · 少年进阶",
+    "梁静茹":"当我们谈爱情 · 情歌天后",
+    "杨千嬅":"MY TREE OF LIVE · 港乐情怀"
+  };
+  function themeOf(name){ return SINGER_META[name] || "巡演进行中 · 抢票前先看好视野"; }
+
+  // 由歌手名生成头像配色（稳定、不依赖外部图片）
+  function avatarColors(name){
+    let h = 0; for(const ch of name) h = (h*31 + ch.charCodeAt(0)) % 360;
+    const h2 = (h + 38) % 360;
+    return ['hsl('+h+',68%,60%)','hsl('+h2+',70%,46%)'];
+  }
 
   function priceRange(c){
     const ps = c.priceTiers.map(p=>parseInt(p.price,10)).filter(n=>!isNaN(n));
@@ -61,46 +117,95 @@
   function chips(c){
     return c.priceTiers.slice(0,6).map(p=>'<span class="chip" style="background:'+p.color+'">'+p.label+' ¥'+p.price+'</span>').join('');
   }
-  function render(list){
+
+  // —— 一级：歌手卡片 ——
+  function renderSingers(){
+    const q = search.value.trim();
+    const ct = citySel.value;
+    const bySinger = {};
+    DATA.concerts.forEach(c=>{
+      if(q && !c.singer.includes(q)) return;
+      if(ct && c.city !== ct) return;
+      (bySinger[c.singer] = bySinger[c.singer] || []).push(c);
+    });
+    const names = Object.keys(bySinger).sort((a,b)=>a.localeCompare(b,'zh'));
+    countEl.textContent = '共 '+names.length+' 位歌手';
     grid.innerHTML = '';
-    countEl.textContent = '共 '+list.length+' 场';
-    if(!list.length){ grid.innerHTML = '<div class="empty">没有匹配的演唱会，换个歌手或城市试试～</div>'; return; }
-    list.forEach(c=>{
-      const [lo,hi] = priceRange(c);
+    if(!names.length){ grid.innerHTML = '<div class="empty">没有匹配的歌手，换个关键词或城市试试～</div>'; return; }
+    names.forEach(name=>{
+      const list = bySinger[name];
+      const [c1] = [list[0]];
+      const [lo,hi] = (()=>{ let L=1e9,H=0; list.forEach(c=>{const [a,b]=priceRange(c);L=Math.min(L,a);H=Math.max(H,b);}); return [L,H]; })();
+      const [ca,cb] = avatarColors(name);
       const card = document.createElement('div');
-      card.className = 'card';
+      card.className = 'scard';
       card.innerHTML =
-        '<div class="singer">'+c.singer+' <span class="badge">'+c.city+'</span></div>'+
-        '<div class="tour">'+c.tour+'</div>'+
-        '<div class="meta"><b>场馆</b> '+c.venue+'<br><b>日期</b> '+c.date+'<br><b>票价</b> ¥'+lo+' – ¥'+hi+'</div>'+
-        '<div class="price">'+chips(c)+'</div>'+
-        '<div class="go">查看座位视角 →</div>';
-      card.onclick = ()=>{ location.href = 'seat-view.html?id='+encodeURIComponent(c.id); };
+        '<div class="avatar" style="background:linear-gradient(135deg,'+ca+','+cb+')">'+name.charAt(0)+'</div>'+
+        '<div class="sinfo"><div class="sname">'+name+'</div>'+
+        '<div class="stheme">'+themeOf(name)+'</div></div>'+
+        '<div class="scount"><b>'+list.length+'</b><span>场演出</span></div>';
+      card.onclick = ()=> openSinger(name);
       grid.appendChild(card);
     });
   }
 
-  function applyFilter(){
-    const q = search.value.trim();
-    const ct = citySel.value;
-    let list = DATA.concerts;
-    if(q) list = list.filter(c=> c.singer.includes(q) || c.tour.includes(q));
-    if(ct) list = list.filter(c=> c.city===ct);
-    render(list);
+  // —— 二级：某歌手的场次列表 ——
+  function openSinger(name){
+    const list = DATA.concerts.filter(c=>c.singer===name);
+    controls.style.display = 'none';
+    grid.style.display = 'none';
+    crumb.style.display = 'flex';
+    crumbCur.textContent = name;
+    count2.textContent = list.length + ' 场';
+    document.title = name + ' · 演唱会座位视角';
+    sgrid.innerHTML = '';
+    list.forEach(c=>{
+      const [lo,hi] = priceRange(c);
+      const card = document.createElement('div');
+      card.className = 'ccard';
+      card.innerHTML =
+        '<div class="cmain"><div class="ctour">'+c.tour+'</div>'+
+        '<div class="cmeta"><b>城市</b> '+c.city+' &nbsp;·&nbsp; <b>场馆</b> '+c.venue+'<br><b>日期</b> '+c.date+' &nbsp;·&nbsp; <b>票价</b> ¥'+lo+' – ¥'+hi+'</div>'+
+        '<div class="chips">'+chips(c)+'</div></div>'+
+        '<button class="cgo">查看座位视角 →</button>';
+      card.querySelector('.cgo').onclick = ()=>{ location.href = 'seat-view.html?id='+encodeURIComponent(c.id)+'&singer='+encodeURIComponent(name); };
+      sgrid.appendChild(card);
+    });
+    sgrid.style.display = 'flex';
+    window.scrollTo(0,0);
+    history.pushState({singer:name}, '', '?singer='+encodeURIComponent(name));
   }
+
+  function backToSingers(){
+    history.pushState({}, '', 'index.html');
+    controls.style.display = 'flex';
+    grid.style.display = 'grid';
+    crumb.style.display = 'none';
+    sgrid.style.display = 'none';
+    document.title = '演唱会座位视角查询 · 抢票前先看真实视野';
+    renderSingers();
+    window.scrollTo(0,0);
+  }
+
+  crumbBack.onclick = backToSingers;
 
   fetch('./data/concerts.json').then(r=>r.json()).then(d=>{
     DATA = d;
     const cities = [...new Set(d.concerts.map(c=>c.city))].sort((a,b)=>a.localeCompare(b,'zh'));
     cities.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; citySel.appendChild(o); });
     document.getElementById('foot').innerHTML = '数据更新于 '+d.updated+' · 来源：'+d.source+'<br>座位几何为按真实场馆尺寸比例的示意还原，票价区间来自公开票务信息，仅供参考，请以官方为准。';
-    render(d.concerts);
+    // 支持从座位图页带 ?singer= 回来直接进二级页
+    const params = new URLSearchParams(location.search);
+    const ps = params.get('singer');
+    if(ps && d.concerts.some(c=>c.singer===ps)) openSinger(ps);
+    else renderSingers();
   }).catch(e=>{
     grid.innerHTML = '<div class="empty">数据加载失败：'+e.message+'</div>';
   });
 
-  search.addEventListener('input', applyFilter);
-  citySel.addEventListener('change', applyFilter);
+  search.addEventListener('input', ()=>{ if(sgrid.style.display==='none') renderSingers(); });
+  citySel.addEventListener('change', ()=>{ if(sgrid.style.display==='none') renderSingers(); });
+  window.addEventListener('popstate', ()=>{ if(location.search.indexOf('singer=')>=0){ const p=new URLSearchParams(location.search); openSinger(p.get('singer')); } else backToSingers(); });
   </script>
 </body>
 </html>

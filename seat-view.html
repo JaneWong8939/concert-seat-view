@@ -42,7 +42,7 @@
 </head>
 <body>
   <div id="topbar">
-    <span class="back" onclick="location.href='index.html'">← 返回列表</span>
+    <span class="back" id="backLink">← 返回</span>
     <div class="title" id="ttl">加载中…</div>
     <div class="spacer"></div>
     <input id="seatInput" placeholder="搜座位号，如 A1 / 108 / 主席台" />
@@ -406,6 +406,8 @@
   fetch('./data/concerts.json').then(r=>r.json()).then(d=>{
     DATA = d;
     const id = new URLSearchParams(location.search).get('id');
+    const singerParam = new URLSearchParams(location.search).get('singer');
+    document.getElementById('backLink').onclick = ()=>{ location.href = 'index.html?singer='+encodeURIComponent(singerParam||''); };
     CONCERT = d.concerts.find(c=>c.id===id) || d.concerts[0];
     VENUE = window.VENUES[CONCERT.venueKey];
     PRICES = CONCERT.priceTiers;
