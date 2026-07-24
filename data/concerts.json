@@ -1,0 +1,720 @@
+{
+  "updated": "2026-07-24",
+  "source": "基于大麦/猫眼/本地宝/有票网等公开排期整理，含真实场次与票价区间；座位几何为按真实场馆尺寸比例的示意还原",
+  "concerts": [
+    {
+      "id": "jay-nanjing",
+      "singer": "周杰伦",
+      "tour": "嘉年华II 世界巡回演唱会",
+      "city": "南京",
+      "venue": "南京奥体中心体育场",
+      "venueKey": "nanjing",
+      "date": "2026.09.24-26",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"680", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"980", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"1280", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1880", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"2580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "jay-qingdao",
+      "singer": "周杰伦",
+      "tour": "嘉年华II 世界巡回演唱会",
+      "city": "青岛",
+      "venue": "青岛奥体中心主体育场",
+      "venueKey": "qingdao",
+      "date": "2026.10.03-05",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"680", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"980", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"1280", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1880", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"2580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "jay-singapore",
+      "singer": "周杰伦",
+      "tour": "嘉年华II 世界巡回演唱会（晴天 新加坡）",
+      "city": "新加坡",
+      "venue": "新加坡国家体育场",
+      "venueKey": "singapore",
+      "date": "2027.01.08-10",
+      "priceTiers": [
+        {"label":"看台远", "price":"238", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"318", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"398", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"278", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"358", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"398", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "jj-lin-hangzhou",
+      "singer": "林俊杰",
+      "tour": "JJ20 世界巡回演唱会 最终章",
+      "city": "杭州",
+      "venue": "杭州奥体中心体育场（大莲花）",
+      "venueKey": "hangzhou",
+      "date": "2026.08.01-03",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"1080", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1580", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"2280", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "jj-lin-shenzhen-bay",
+      "singer": "林俊杰",
+      "tour": "JJ20 世界巡回演唱会（深圳加场）",
+      "city": "深圳",
+      "venue": "深圳湾体育中心春茧体育馆",
+      "venueKey": "shenzhenbay",
+      "date": "2026.08.09",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "jj-lin-qingdao",
+      "singer": "林俊杰",
+      "tour": "JJ20 世界巡回演唱会",
+      "city": "青岛",
+      "venue": "青岛国信体育场",
+      "venueKey": "qingdaoguoxin",
+      "date": "2026.08.22-23",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "jj-lin-nanjing",
+      "singer": "林俊杰",
+      "tour": "JJ20 世界巡回演唱会",
+      "city": "南京",
+      "venue": "南京奥体中心体育场",
+      "venueKey": "nanjing",
+      "date": "2026.09.19-21",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"1080", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1580", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"2280", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "eason-wuhan",
+      "singer": "陈奕迅",
+      "tour": "FEAR AND DREAMS 巡回演唱会",
+      "city": "武汉",
+      "venue": "武汉体育中心体育场",
+      "venueKey": "wuhan",
+      "date": "2026.07.25-27",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "eason-xiamen",
+      "singer": "陈奕迅",
+      "tour": "FEAR AND DREAMS 巡回演唱会",
+      "city": "厦门",
+      "venue": "厦门体育中心",
+      "venueKey": "xiamen",
+      "date": "2026.08.15-17",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "eason-shenzhen",
+      "singer": "陈奕迅",
+      "tour": "FEAR AND DREAMS 巡回演唱会",
+      "city": "深圳",
+      "venue": "深圳大运中心体育馆",
+      "venueKey": "shenzhendayan",
+      "date": "2026.09.06",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "eason-chongqing",
+      "singer": "陈奕迅",
+      "tour": "FEAR AND DREAMS 巡回演唱会",
+      "city": "重庆",
+      "venue": "重庆奥体中心",
+      "venueKey": "chongqing",
+      "date": "2026.09.26-28",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "mayday-shanghai",
+      "singer": "五月天",
+      "tour": "回到那一天 25周年巡回演唱会",
+      "city": "上海",
+      "venue": "上海体育场",
+      "venueKey": "shanghai",
+      "date": "2026.07.19-28",
+      "priceTiers": [
+        {"label":"看台远", "price":"355", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"555", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"755", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"955", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1255", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1555", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "mayday-shenzhen-baoan",
+      "singer": "五月天",
+      "tour": "回到那一天 25周年巡回演唱会",
+      "city": "深圳",
+      "venue": "深圳宝安体育中心体育场",
+      "venueKey": "shenzhenbaoan",
+      "date": "2026.09.13-14",
+      "priceTiers": [
+        {"label":"看台远", "price":"355", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"555", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"755", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"955", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1255", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1555", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "mayday-shenzhen-bay",
+      "singer": "五月天",
+      "tour": "回到那一天 25周年巡回演唱会",
+      "city": "深圳",
+      "venue": "深圳湾体育中心春茧",
+      "venueKey": "shenzhenbay",
+      "date": "2026.10.23-25",
+      "priceTiers": [
+        {"label":"看台远", "price":"355", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"555", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"755", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"955", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1255", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1555", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xuezhiqian-birdnest",
+      "singer": "薛之谦",
+      "tour": "万兽之王 巡回演唱会",
+      "city": "北京",
+      "venue": "国家体育场（鸟巢）",
+      "venueKey": "nest",
+      "date": "2026.07.24-08.02",
+      "priceTiers": [
+        {"label":"看台远", "price":"580", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"780", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"980", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"1280", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1580", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1880", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xuezhiqian-hangzhou",
+      "singer": "薛之谦",
+      "tour": "万兽之王 巡回演唱会",
+      "city": "杭州",
+      "venue": "杭州奥体中心体育场（大莲花）",
+      "venueKey": "hangzhou",
+      "date": "2026.08.07-16",
+      "priceTiers": [
+        {"label":"看台远", "price":"500", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"680", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"880", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"1080", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1380", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1680", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xuezhiqian-guangzhou",
+      "singer": "薛之谦",
+      "tour": "天外来物 巡回演唱会",
+      "city": "广州",
+      "venue": "广州天河体育中心体育场",
+      "venueKey": "guangzhou",
+      "date": "2026.08.02-03",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xuezhiqian-jinan",
+      "singer": "薛之谦",
+      "tour": "万兽之王 巡回演唱会",
+      "city": "济南",
+      "venue": "济南奥体中心",
+      "venueKey": "jinan",
+      "date": "2026.08.22-24",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xuezhiqian-nanning",
+      "singer": "薛之谦",
+      "tour": "万兽之王 巡回演唱会",
+      "city": "南宁",
+      "venue": "广西体育中心主体育场",
+      "venueKey": "guangxi",
+      "date": "2026.09.18-20",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xuezhiqian-kunming",
+      "singer": "薛之谦",
+      "tour": "万兽之王 巡回演唱会",
+      "city": "昆明",
+      "venue": "昆明拓东体育场",
+      "venueKey": "kunming",
+      "date": "2026.10.23-25",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xuezhiqian-fuzhou",
+      "singer": "薛之谦",
+      "tour": "万兽之王 巡回演唱会",
+      "city": "福州",
+      "venue": "福州海峡奥体中心",
+      "venueKey": "fuzhou",
+      "date": "2026.11.14-16",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xuezhiqian-shenzhen",
+      "singer": "薛之谦",
+      "tour": "万兽之王 巡回演唱会",
+      "city": "深圳",
+      "venue": "深圳大运中心体育场",
+      "venueKey": "shenzhendayan",
+      "date": "2026.11.08-09",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "gem-qingdao",
+      "singer": "邓紫棋",
+      "tour": "I AM GLORIA 世界巡回演唱会",
+      "city": "青岛",
+      "venue": "青岛奥体中心主体育场",
+      "venueKey": "qingdao",
+      "date": "2026.08.08-09",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "gem-shenzhen",
+      "singer": "邓紫棋",
+      "tour": "I AM GLORIA 世界巡回演唱会",
+      "city": "深圳",
+      "venue": "深圳大运中心体育场",
+      "venueKey": "shenzhendayan",
+      "date": "2026.08.09-10",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "gem-guangzhou",
+      "singer": "邓紫棋",
+      "tour": "启示录 世界巡回演唱会",
+      "city": "广州",
+      "venue": "广东奥林匹克体育中心",
+      "venueKey": "guangzhou",
+      "date": "2026.08.14-16",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "gem-birdnest",
+      "singer": "邓紫棋",
+      "tour": "启示录 世界巡回演唱会（收官）",
+      "city": "北京",
+      "venue": "国家体育场（鸟巢）",
+      "venueKey": "nest",
+      "date": "2026.12.18-20",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "zhangjie-qingdao",
+      "singer": "张杰",
+      "tour": "未·LIVE 巡回演唱会",
+      "city": "青岛",
+      "venue": "青岛国信体育场",
+      "venueKey": "qingdaoguoxin",
+      "date": "2026.08.01",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "zhangjie-suzhou",
+      "singer": "张杰",
+      "tour": "未·LIVE 巡回演唱会",
+      "city": "苏州",
+      "venue": "苏州奥林匹克体育中心体育场",
+      "venueKey": "suzhou",
+      "date": "2026.09.12-14",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "zhangjie-zhengzhou",
+      "singer": "张杰",
+      "tour": "未·LIVE 巡回演唱会",
+      "city": "郑州",
+      "venue": "郑州奥体中心",
+      "venueKey": "zhengzhou",
+      "date": "2026.10.16-18",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "zhangjie-tianjin",
+      "singer": "张杰",
+      "tour": "未·LIVE 巡回演唱会",
+      "city": "天津",
+      "venue": "天津奥体中心",
+      "venueKey": "tianjin",
+      "date": "2026.11.07-09",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "zhangjie-shenyang",
+      "singer": "张杰",
+      "tour": "未·LIVE 巡回演唱会",
+      "city": "沈阳",
+      "venue": "沈阳奥体中心",
+      "venueKey": "shenyang",
+      "date": "2026.11.28-30",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "lironghao-linyi",
+      "singer": "李荣浩",
+      "tour": "黑马 世界巡回演唱会",
+      "city": "临沂",
+      "venue": "临沂奥体公园体育场",
+      "venueKey": "linyi",
+      "date": "2026.10.06",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"480", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"580", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"780", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"980", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1080", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "lironghao-shenzhen",
+      "singer": "李荣浩",
+      "tour": "黑马 世界巡回演唱会",
+      "city": "深圳",
+      "venue": "深圳大运中心体育馆",
+      "venueKey": "shenzhendayan",
+      "date": "2026.10.18",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"480", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"580", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"780", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"980", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1080", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "wangshuolong-nanjing",
+      "singer": "汪苏泷",
+      "tour": "明日世界 世界巡回演唱会",
+      "city": "南京",
+      "venue": "南京奥体中心体育场",
+      "venueKey": "nanjing",
+      "date": "2026.07.24-08.03",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "wangshuolong-birdnest",
+      "singer": "汪苏泷",
+      "tour": "十万伏特 巡回演唱会",
+      "city": "北京",
+      "venue": "国家体育场（鸟巢）",
+      "venueKey": "nest",
+      "date": "2026.08.14-30",
+      "priceTiers": [
+        {"label":"看台远", "price":"580", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"780", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"980", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"1280", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1580", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1880", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "zhoushen-birdnest",
+      "singer": "周深",
+      "tour": "深深的 巡回演唱会",
+      "city": "北京",
+      "venue": "国家体育场（鸟巢）",
+      "venueKey": "nest",
+      "date": "2026.09.25-27",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "xusong-birdnest",
+      "singer": "许嵩",
+      "tour": "如谜 巡回演唱会",
+      "city": "北京",
+      "venue": "国家体育场（鸟巢）",
+      "venueKey": "nest",
+      "date": "2026.10.02-03",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "sunyanzi-hangzhou",
+      "singer": "孙燕姿",
+      "tour": "就在日落以后 巡回演唱会",
+      "city": "杭州",
+      "venue": "杭州奥体中心体育场（大莲花）",
+      "venueKey": "hangzhou",
+      "date": "2026.10.09-11",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "huachenyu-shenzhen",
+      "singer": "华晨宇",
+      "tour": "火星 演唱会",
+      "city": "深圳",
+      "venue": "深圳湾体育中心春茧体育馆",
+      "venueKey": "shenzhenbay",
+      "date": "2026.11.21-22",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "wangyuan-shenzhen",
+      "singer": "王源",
+      "tour": "宇宙超级无敌大大狂欢 巡演",
+      "city": "深圳",
+      "venue": "深圳大运中心体育场",
+      "venueKey": "shenzhendayan",
+      "date": "2026.07.19",
+      "priceTiers": [
+        {"label":"看台远", "price":"380", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"580", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"780", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"980", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"1280", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1580", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "liangjingru-nanning",
+      "singer": "梁静茹",
+      "tour": "演唱会",
+      "city": "南宁",
+      "venue": "广西体育中心主体育场",
+      "venueKey": "guangxi",
+      "date": "2026.11.14",
+      "priceTiers": [
+        {"label":"看台远", "price":"399", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"499", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"699", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"799", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"999", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"1199", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    },
+    {
+      "id": "yangqianhua-nanning",
+      "singer": "杨千嬅",
+      "tour": "演唱会",
+      "city": "南宁",
+      "venue": "广西体育中心主体育场",
+      "venueKey": "guangxi",
+      "date": "2026.09.12",
+      "priceTiers": [
+        {"label":"看台远", "price":"398", "color":"#2b4f9e", "type":"stand", "tier":0},
+        {"label":"看台中", "price":"498", "color":"#3b6fd4", "type":"stand", "tier":1},
+        {"label":"看台近", "price":"598", "color":"#5b8ff0", "type":"stand", "tier":2},
+        {"label":"内场远", "price":"698", "color":"#e6b800", "type":"inner", "tier":0},
+        {"label":"内场中", "price":"798", "color":"#e8590c", "type":"inner", "tier":1},
+        {"label":"内场近", "price":"998", "color":"#c92a2a", "type":"inner", "tier":2}
+      ]
+    }
+  ]
+}

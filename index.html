@@ -3,651 +3,104 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>李荣浩·苏州站 真实视角模拟器 · 苏州奥林匹克体育中心</title>
+<title>演唱会座位视角查询 · 抢票前先看真实视野</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
-  body { background: #05070f; color: #e7ecf5; }
-  #app { position: relative; width: 100vw; height: 100vh; }
-  canvas { display: block; }
-
-  .topbar {
-    position: absolute; top: 0; left: 0; right: 0; z-index: 8;
-    padding: 10px 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    background: linear-gradient(180deg, rgba(5,7,15,.94), rgba(5,7,15,0));
-    pointer-events: none;
-  }
-  .topbar > * { pointer-events: auto; }
-  .topbar h1 { font-size: 15px; font-weight: 800; white-space: nowrap; }
-  .topbar .sub { font-size: 11px; color: #9aa3bd; }
-  .search-wrap { flex: 1 1 180px; max-width: 280px; display: flex; gap: 6px; }
-  .search-wrap input {
-    flex: 1; min-width: 100px; background: rgba(20,26,48,.9); border: 1px solid #2d365a;
-    color: #e7ecf5; border-radius: 999px; padding: 7px 12px; font-size: 13px; outline: none;
-  }
-  .search-wrap input::placeholder { color: #69728c; }
-  .search-wrap input:focus { border-color: #4d9bff; }
-  .btn {
-    background: #2f6bff; color: #fff; border: none; border-radius: 999px;
-    padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-  }
-  .btn:hover { background: #4780ff; }
-  .btn-ghost { background: rgba(255,255,255,.08); border: 1px solid #2d365a; }
-  .btn-ghost:hover { background: rgba(255,255,255,.15); }
-  .btn.active { background: #4d9bff; }
-  .select-wrap { position: relative; }
-  .select-wrap select {
-    appearance: none; background: rgba(20,26,48,.9); border: 1px solid #2d365a; color: #e7ecf5;
-    border-radius: 999px; padding: 7px 28px 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .select-wrap::after { content: "▼"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 8px; color: #9aa3bd; pointer-events: none; }
-
-  .panel {
-    position: absolute; top: 58px; right: 12px; width: 270px; z-index: 7;
-    background: rgba(14,18,32,.96); border: 1px solid #232a44; border-radius: 14px;
-    padding: 14px; backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0,0,0,.55);
-  }
-  .panel h2 { font-size: 12px; color: #8b94ad; margin-bottom: 10px; font-weight: 600; }
-  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #0b0e1a; }
-  .sec-name { font-size: 16px; font-weight: 700; margin: 8px 0 2px; }
-  .sub-name { font-size: 12px; color:#8b94ad; margin-bottom: 6px; }
-  .price { font-size: 22px; font-weight: 800; color: #ffd24d; margin-bottom: 10px; }
-  .row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-top: 1px solid #1d2440; }
-  .row span:first-child { color: #8b94ad; }
-  .row span:last-child { font-weight: 600; }
-  .note { font-size: 12px; line-height: 1.6; color: #c3cbe0; margin-top: 10px; background: #141a30; padding: 10px; border-radius: 10px; }
-  .warn { border-left: 3px solid #ff7a59; }
-  .viewbar-wrap { margin-top: 10px; }
-  .viewbar-label { font-size: 11px; color: #8b94ad; margin-bottom: 4px; }
-  .viewbar { height: 8px; background: #1a2138; border-radius: 999px; overflow: hidden; }
-  .viewbar > i { display: block; height: 100%; background: linear-gradient(90deg,#4d9bff,#ffd24d); }
-  .ref-thumb { width: 100%; border-radius: 8px; margin-top: 10px; border: 1px solid #2d365a; display: none; }
-  .ref-thumb.visible { display: block; }
-
-  .seclist { position: absolute; left: 12px; top: 58px; width: 196px; z-index: 7;
-    background: rgba(14,18,32,.96); border: 1px solid #232a44; border-radius: 14px; padding: 12px; max-height: 70vh; overflow:auto; }
-  .seclist h2 { font-size: 12px; color: #8b94ad; margin-bottom: 8px; font-weight: 600; }
-  .grp { font-size: 11px; color:#69728c; margin: 10px 0 5px; letter-spacing:1px; }
-  .sec-btn { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
-    background: #141a30; border: 1px solid #232a44; color: #e7ecf5; border-radius: 9px;
-    padding: 7px 9px; margin-bottom: 5px; cursor: pointer; font-size: 12px; transition: .15s; }
-  .sec-btn:hover { border-color: #4d9bff; transform: translateX(2px); }
-  .dot { width: 9px; height: 9px; border-radius: 3px; flex: none; }
-
-  .return-btn { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 7;
-    background: #2f6bff; color: #fff; border: none; border-radius: 999px; padding: 11px 22px;
-    font-size: 14px; font-weight: 700; cursor: pointer; display: none; box-shadow: 0 6px 20px rgba(47,107,255,.5); }
-  .return-btn:hover { background: #4780ff; }
-
-  .legend { position: absolute; left: 12px; bottom: 38px; z-index: 6; display: flex; flex-wrap:wrap; gap: 8px; font-size: 10.5px; color: #9aa3bd; max-width: 55vw; }
-  .legend span { display: flex; align-items: center; gap: 4px; }
-  .legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-  .hint { position: absolute; left: 12px; bottom: 14px; z-index: 6; font-size: 11px; color: #69728c; }
-
-  /* 真实照片对照层 */
-  #compareLayer { position: absolute; inset: 0; z-index: 4; pointer-events: none; display: none; background: #000; }
-  #compareLayer img { width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
-  .compare-controls {
-    position: absolute; right: 12px; top: 58px; z-index: 9; width: 230px;
-    background: rgba(14,18,32,.96); border: 1px solid #232a44; border-radius: 12px; padding: 12px;
-    display: none;
-  }
-  .compare-controls h3 { font-size: 12px; margin-bottom: 8px; }
-  .compare-controls input[type=range] { width: 100%; accent-color: #2f6bff; }
-  .compare-controls .tip { font-size: 11px; color: #8b94ad; margin-top: 6px; line-height: 1.5; }
-
-  /* 座位图弹层 */
-  #mapModal { position: absolute; inset: 0; z-index: 12; background: rgba(0,0,0,.88);
-    display: none; align-items: center; justify-content: center; padding: 20px; }
-  #mapModal img { max-width: 95vw; max-height: 88vh; object-fit: contain; border-radius: 10px; }
-  #mapModal .close { position: absolute; top: 14px; right: 18px; font-size: 26px; color: #fff; cursor: pointer; }
-
-  #err { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-    text-align: center; padding: 40px; z-index: 20; background: #05070f; }
-  #err p { color: #ff8a8a; max-width: 440px; line-height: 1.7; }
-
-  @media (max-width: 760px) {
-    .topbar h1 { font-size: 13px; }
-    .topbar .sub { display: none; }
-    .panel { width: calc(100vw - 24px); top: auto; bottom: 14px; right: 12px; max-height: 36vh; overflow:auto; }
-    .seclist { width: 160px; top: 100px; }
-    .legend { bottom: auto; top: 58px; right: 12px; left: auto; max-width: 45vw; }
-    .hint { display: none; }
-  }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: linear-gradient(180deg,#eaf0fb,#f5f7fb); color: #1c2433; min-height: 100vh; }
+  header { padding: 40px 20px 22px; text-align: center; }
+  header h1 { font-size: 27px; font-weight: 800; letter-spacing: -.5px; }
+  header p { color: #6b7689; font-size: 14px; margin-top: 8px; }
+  .controls { max-width: 920px; margin: 0 auto 26px; display: flex; gap: 12px; padding: 0 16px; flex-wrap: wrap; justify-content: center; }
+  .controls input, .controls select { padding: 11px 14px; border: 1px solid #cfd8e6; border-radius: 10px; font-size: 14px; outline: none; background: #fff; }
+  #search { width: 280px; }
+  #city { width: 150px; }
+  .controls .count { align-self: center; color: #8a93a6; font-size: 13px; }
+  .grid { max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(258px,1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; cursor: pointer; box-shadow: 0 2px 10px rgba(30,50,90,.07); transition: .18s; border: 1px solid #eef1f6; position: relative; overflow: hidden; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(30,50,90,.16); border-color: #cfe0ff; }
+  .card .singer { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .card .tour { font-size: 12.5px; color: #8a93a6; margin-top: 3px; min-height: 18px; }
+  .card .meta { font-size: 13px; color: #46506a; margin-top: 12px; line-height: 1.6; }
+  .card .meta b { color: #1c2433; }
+  .card .price { margin-top: 12px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .card .price .chip { font-size: 11px; padding: 3px 9px; border-radius: 20px; color: #fff; }
+  .card .go { position: absolute; right: 14px; bottom: 14px; font-size: 12px; color: #2b6cff; font-weight: 700; opacity: 0; transition: .18s; }
+  .card:hover .go { opacity: 1; }
+  .empty { text-align: center; color: #8a93a6; padding: 60px; grid-column: 1/-1; }
+  footer { text-align: center; color: #9aa3b5; font-size: 12px; padding: 0 16px 40px; line-height: 1.7; }
+  .badge { font-size: 11px; background: #eaf2ff; color: #2b6cff; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
 </style>
 </head>
 <body>
-<div id="app">
-  <div class="topbar">
-    <h1>🎤 李荣浩「黑马」· 苏州站</h1>
-    <span class="sub">1X 真实视野 · 苏州奥体中心体育场</span>
-    <div class="search-wrap">
-      <input id="seatInput" type="text" placeholder="输入座位号，如 A1 / 211 / 237 / 主席台" />
-      <button class="btn" id="searchBtn">查看视角</button>
-    </div>
-    <button class="btn btn-ghost" id="zoomBtn">1X 镜</button>
-    <div class="select-wrap">
-      <select id="photoSelect">
-        <option value="">参考照片…</option>
-        <option value="view-237.jpg">237区 18排（一倍距）</option>
-        <option value="view-211-close.jpg">211区 近景</option>
-        <option value="view-211-wide.jpg">211区 0.5倍广角</option>
-        <option value="view-stand.jpg">看台侧后方</option>
-      </select>
-    </div>
-    <button class="btn btn-ghost" id="compareBtn">对照照片</button>
-    <button class="btn btn-ghost" id="mapBtn">官方座位图</button>
+  <header>
+    <h1>🎤 演唱会座位视角查询</h1>
+    <p>搜歌手 · 选城市 · 点开看真实 1X 视野，抢票前先知道每个座位能看到啥</p>
+  </header>
+
+  <div class="controls">
+    <input id="search" placeholder="🔍 输入歌手姓名，如 周杰伦 / 薛之谦" />
+    <select id="city"><option value="">全部城市</option></select>
+    <span class="count" id="count"></span>
   </div>
 
-  <div class="seclist">
-    <h2>参考位置</h2>
-    <div id="listRef"></div>
-    <h2>快速票档</h2>
-    <div class="grp">内场</div>
-    <div id="listField"></div>
-    <div class="grp">看台</div>
-    <div id="listStand"></div>
-  </div>
+  <div class="grid" id="grid"></div>
 
-  <div class="panel">
-    <h2>当前视角</h2>
-    <span class="badge" id="tierBadge">—</span>
-    <div class="sec-name" id="secName">点击场馆里的看台</div>
-    <div class="sub-name" id="secSub">或输入座位号查看</div>
-    <div class="price" id="secPrice">—</div>
-    <div class="row"><span>距舞台约</span><span id="secDist">—</span></div>
-    <div class="row"><span>水平视角</span><span id="secFov">—</span></div>
-    <div class="row"><span>视觉高度</span><span id="secHeight">—</span></div>
-    <div class="row"><span>正对舞台</span><span id="secAngle">—</span></div>
-    <div class="viewbar-wrap">
-      <div class="viewbar-label">舞台在视野中的大小</div>
-      <div class="viewbar"><i id="viewBar" style="width:0%"></i></div>
-    </div>
-    <img id="refThumb" class="ref-thumb" src="" alt="参考照片" />
-    <div class="note" id="secNote">输入座位号（如 A1、211、237、主席台）或点击场馆区域切换第一视角。拖动旋转、滚轮缩放。</div>
-  </div>
+  <footer id="foot"></footer>
 
-  <div class="legend">
-    <span><i style="background:#ff4d4d"></i>1280</span>
-    <span><i style="background:#ff9a3d"></i>980</span>
-    <span><i style="background:#ffd24d"></i>780</span>
-    <span><i style="background:#4cd07a"></i>580</span>
-    <span><i style="background:#4db8ff"></i>480</span>
-    <span><i style="background:#2b4a8c"></i>380</span>
-  </div>
-  <div class="hint">拖动旋转 · 滚轮缩放（全景模式） · 点击看台切换 1X 真实视角</div>
-  <button class="return-btn" id="returnBtn">← 返回全景</button>
-</div>
+  <script>
+  let DATA = null;
+  const grid = document.getElementById('grid');
+  const search = document.getElementById('search');
+  const citySel = document.getElementById('city');
+  const countEl = document.getElementById('count');
 
-<div id="compareLayer"><img id="compareImg" src="./assets/view-237.jpg" alt="真实照片" /></div>
-<div class="compare-controls" id="compareControls">
-  <h3>真实照片对照</h3>
-  <input id="opacityRange" type="range" min="0" max="100" value="45" />
-  <div class="tip">拖动调节透明度。参考照片为网友投稿，视角仅作大致对应。</div>
-  <button class="btn" id="closeCompare" style="margin-top:8px;width:100%">关闭对照</button>
-</div>
-
-<div id="mapModal">
-  <span class="close" id="closeMap">&times;</span>
-  <img src="./assets/panorama.jpg" alt="官方座位图" />
-</div>
-
-<div id="err"><p>3D 引擎加载失败。请在联网环境打开，或确认 js/three.min.js 可访问。</p></div>
-
-<script src="./js/three.min.js"></script>
-<script>
-if (typeof THREE === 'undefined') {
-  document.getElementById('err').style.display = 'flex';
-} else {
-  main();
-}
-
-function main() {
-  // ================= 真实尺寸：苏州奥体中心体育场（米）=================
-  const SCALE = 1; // 真实单位：米
-  const STAGE = new THREE.Vector3(0, 8, -118);     // 舞台中心
-  const STAGE_FRONT_Z = -110;                     // 舞台前缘
-  const FIELD_A = 52, FIELD_B = 38;               // 内场草坪椭圆（半轴）
-  const TRACK_A = 68, TRACK_B = 50;               // 跑道椭圆（半轴）
-  const STADIUM_A = 150, STADIUM_B = 120;          // 看台外轮廓
-  const STAGE_W = 42, STAGE_D = 18, STAGE_H = 6;   // 舞台
-  const SCREEN_W = 38, SCREEN_H = 18;              // 主屏
-  const PHONE_FOV = 50;                            // 手机 1X 主摄垂直 FOV（16:9 画面≈65°水平）
-
-  const STANDS = [
-    { tier: 1, price: 580, y: 8,  a: 95,  b: 75,  h: 4, prefix: '1', start: 101, end: 129, color: 0x4cd07a },
-    { tier: 2, price: 480, y: 18, a: 115, b: 92,  h: 4, prefix: '2', start: 201, end: 224, color: 0x4db8ff },
-    { tier: 3, price: 380, y: 30, a: 135, b: 108, h: 4, prefix: '3', start: 301, end: 317, color: 0x2b4a8c }
-  ];
-  const TIERS = {
-    1280: { cat:'内场', color:0xff4d4d, note:'最靠近舞台的内场前区，沉浸感最强，能看清艺人动作。' },
-    980:  { cat:'内场', color:0xff9a3d, note:'内场中区，视角端正、距离适中，细节可借助大屏。' },
-    780:  { cat:'内场', color:0xffd24d, note:'内场后区，仍在平地区域，离舞台较远，氛围依然好。' },
-    580:  { cat:'看台', color:0x4cd07a, note:'看台最下层，离场近、俯视角度小，是看台中最近的档。' },
-    480:  { cat:'看台', color:0x4db8ff, note:'看台中层，明显俯视，舞台变小，适合看整体舞美。' },
-    380:  { cat:'看台', color:0x2b4a8c, note:'看台上层，最高最远，舞台较小，主要靠大屏，预算友好。' }
-  };
-  const SIDE_NOTE = '侧面/后排看台，视角倾斜或被桁架、侧屏遮挡的概率较高，下单前请核对官方“视线不良区”提示。';
-
-  // 内场区（按官方座位图：左列 / 右列，前→后）
-  const FIELD_SECTIONS = {
-    A1: {x:-14, z:-78, price:1280, col:'左前'}, A2: {x:-14, z:-58, price:1280, col:'左前'},
-    A3: {x: 14, z:-78, price:1280, col:'右前'}, A4: {x: 14, z:-58, price:1280, col:'右前'},
-    B1: {x:-14, z:-38, price: 980, col:'左中'}, B2: {x:-14, z:-18, price: 980, col:'左中'},
-    B3: {x: 14, z:-38, price: 980, col:'右中'}, B4: {x: 14, z:-18, price: 980, col:'右中'},
-    C1: {x:-14, z:  8, price: 780, col:'左后'}, C2: {x: 14, z:  8, price: 780, col:'右后'}
-  };
-
-  // 主席台
-  const VIP_BOX = { x: -105, y: 10, z: -45, price: 580, cat:'看台', color:0x4cd07a, name:'主席台', note:'主席台区域，通常位于场地一侧中段，视野较正、有遮棚。' };
-
-  // 看台区生成：按编号均匀分布在约 270° 弧线上（舞台正后方留空）
-  function standPos(code) {
-    const n = parseInt(code, 10);
-    if (isNaN(n)) return null;
-    const ring = STANDS.find(s => n >= s.start && n <= s.end);
-    if (!ring) return null;
-    const total = ring.end - ring.start + 1;
-    const idx = n - ring.start;
-    // 从舞台左侧（左上 135°）开始顺时针，舞台后方 90° 留空
-    const startAng = Math.PI * 0.75;
-    const span = Math.PI * 1.5;
-    const th = startAng - (idx / (total - 1 || 1)) * span;
-    const x = ring.a * Math.cos(th);
-    const z = ring.b * Math.sin(th);
-    // 侧面判定：当角度接近 ±90°（舞台左右两侧）时视线倾斜
-    const side = Math.abs(Math.sin(th)) > 0.82;
-    return {
-      x, y: ring.y + ring.h/2 + 1.2, z, price: ring.price,
-      ringName: ring.prefix + '00', side,
-      name: ring.prefix + '区 ' + code,
-      note: side ? SIDE_NOTE : TIERS[ring.price].note,
-      tier: ring.tier, color: ring.color, floor:false, cat:'看台'
-    };
+  function priceRange(c){
+    const ps = c.priceTiers.map(p=>parseInt(p.price,10)).filter(n=>!isNaN(n));
+    return [Math.min(...ps), Math.max(...ps)];
+  }
+  function chips(c){
+    return c.priceTiers.slice(0,6).map(p=>'<span class="chip" style="background:'+p.color+'">'+p.label+' ¥'+p.price+'</span>').join('');
+  }
+  function render(list){
+    grid.innerHTML = '';
+    countEl.textContent = '共 '+list.length+' 场';
+    if(!list.length){ grid.innerHTML = '<div class="empty">没有匹配的演唱会，换个歌手或城市试试～</div>'; return; }
+    list.forEach(c=>{
+      const [lo,hi] = priceRange(c);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="singer">'+c.singer+' <span class="badge">'+c.city+'</span></div>'+
+        '<div class="tour">'+c.tour+'</div>'+
+        '<div class="meta"><b>场馆</b> '+c.venue+'<br><b>日期</b> '+c.date+'<br><b>票价</b> ¥'+lo+' – ¥'+hi+'</div>'+
+        '<div class="price">'+chips(c)+'</div>'+
+        '<div class="go">查看座位视角 →</div>';
+      card.onclick = ()=>{ location.href = 'seat-view.html?id='+encodeURIComponent(c.id); };
+      grid.appendChild(card);
+    });
   }
 
-  function resolveSection(input) {
-    const code = String(input).trim().toUpperCase().replace(/区/g, '');
-    if (!code) return null;
-    if (code.includes('主席') || code === 'VIP') return { ...VIP_BOX, code:'主席台' };
-    if (FIELD_SECTIONS[code]) {
-      const f = FIELD_SECTIONS[code];
-      return { code, x:f.x, y:1.6, z:f.z, price:f.price, name:'内场 '+code+'区（'+f.col+'）', note:TIERS[f.price].note, color:TIERS[f.price].color, side:false, floor:true, cat:'内场' };
-    }
-    const sp = standPos(code);
-    if (sp) return { code, ...sp };
-    if (/^1\d{2}$/.test(code)) return resolveSection(String(Math.max(101, Math.min(129, parseInt(code)))));
-    if (/^2\d{2}$/.test(code)) return resolveSection(String(Math.max(201, Math.min(224, parseInt(code)))));
-    if (/^3\d{2}$/.test(code)) return resolveSection(String(Math.max(301, Math.min(317, parseInt(code)))));
-    return null;
+  function applyFilter(){
+    const q = search.value.trim();
+    const ct = citySel.value;
+    let list = DATA.concerts;
+    if(q) list = list.filter(c=> c.singer.includes(q) || c.tour.includes(q));
+    if(ct) list = list.filter(c=> c.city===ct);
+    render(list);
   }
 
-  // 参考照片映射（对应座位号 + 默认观察方向，让对照更准）
-  const PHOTOS = {
-    'view-237.jpg': { code:'237', label:'237区 18排（一倍距）', fov: PHONE_FOV, lookAt: {x:0, y:8, z:-110} },
-    'view-211-close.jpg': { code:'211', label:'211区 近景', fov: PHONE_FOV, lookAt: {x:14, y:8, z:-110} },
-    'view-211-wide.jpg': { code:'211', label:'211区 0.5倍广角', fov: 85, lookAt: {x:10, y:8, z:-110} },
-    'view-stand.jpg': { code:'316', label:'看台侧后方', fov: PHONE_FOV, lookAt: {x:0, y:8, z:-110} }
-  };
-
-  // ================= 场景 =================
-  const app = document.getElementById('app');
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x05070f);
-  scene.fog = new THREE.Fog(0x05070f, 180, 420);
-
-  const camera = new THREE.PerspectiveCamera(PHONE_FOV, innerWidth/innerHeight, 0.1, 900);
-  const renderer = new THREE.WebGLRenderer({ antialias:true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setSize(innerWidth, innerHeight);
-  app.appendChild(renderer.domElement);
-
-  scene.add(new THREE.AmbientLight(0x6070a0, 1.2));
-  const dir = new THREE.DirectionalLight(0xffffff, 0.45); dir.position.set(40,80,60); scene.add(dir);
-  const p1 = new THREE.PointLight(0xff5fa8, 1.3, 180); p1.position.set(-22,18,-110); scene.add(p1);
-  const p2 = new THREE.PointLight(0x5fd0ff, 1.3, 180); p2.position.set(22,18,-110); scene.add(p2);
-
-  // 地面（深灰）
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(360,360),
-    new THREE.MeshStandardMaterial({ color:0x080c1a, roughness:0.95 }));
-  ground.rotation.x = -Math.PI/2; scene.add(ground);
-
-  // 内场草坪椭圆
-  const fieldDisc = new THREE.Mesh(
-    new THREE.RingGeometry(0, 1, 96),
-    new THREE.MeshStandardMaterial({ color:0x1a3a2a, roughness:0.9 })
-  );
-  fieldDisc.rotation.x = -Math.PI/2; fieldDisc.position.y = 0.02;
-  fieldDisc.scale.set(FIELD_A, FIELD_B, 1);
-  scene.add(fieldDisc);
-
-  // 跑道（红色塑胶带）
-  const track = new THREE.Mesh(
-    new THREE.RingGeometry(FIELD_A + 1, TRACK_A, 96),
-    new THREE.MeshStandardMaterial({ color:0x8b2d2d, roughness:0.8 })
-  );
-  track.rotation.x = -Math.PI/2; track.position.y = 0.03; track.scale.set(1, TRACK_B/TRACK_A, 1);
-  scene.add(track);
-
-  // 舞台
-  const stageGroup = new THREE.Group();
-  const stageBase = new THREE.Mesh(new THREE.BoxGeometry(STAGE_W, STAGE_H, STAGE_D),
-    new THREE.MeshStandardMaterial({ color:0x151b30, roughness:0.8 }));
-  stageBase.position.set(0, STAGE_H/2, STAGE_FRONT_Z - STAGE_D/2); stageGroup.add(stageBase);
-  // 主屏
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN_W, SCREEN_H),
-    new THREE.MeshStandardMaterial({ color:0x050a1a, emissive:0x1a3a7a, emissiveIntensity:1.5, roughness:0.4 }));
-  screen.position.set(0, 17, STAGE_FRONT_Z - STAGE_D - 0.3); screen.rotation.x = -0.04; stageGroup.add(screen);
-  // 侧屏
-  [-1,1].forEach(s=>{
-    const sideScreen = new THREE.Mesh(new THREE.PlaneGeometry(9, 14),
-      new THREE.MeshStandardMaterial({ color:0x050a1a, emissive:0x143060, emissiveIntensity:1.2 }));
-    sideScreen.position.set(s*26, 13, STAGE_FRONT_Z - STAGE_D/2 + 2); sideScreen.rotation.y = -s*0.42; stageGroup.add(sideScreen);
-  });
-  // 艺人剪影
-  for (let i=-2;i<=2;i++){
-    const perf = new THREE.Mesh(new THREE.BoxGeometry(1.4,3.3,0.9),
-      new THREE.MeshStandardMaterial({ color:0x222a50, emissive:0x3a4a8a, emissiveIntensity:0.35 }));
-    perf.position.set(i*6, 2.2, STAGE_FRONT_Z - 2); stageGroup.add(perf);
-  }
-  // 灯光桁架（高处，不挡视线）
-  for (let i=-4;i<=4;i++){
-    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.7,12,12),
-      new THREE.MeshBasicMaterial({ color: i%2? 0xff5fa8 : 0x5fd0ff }));
-    lamp.position.set(i*7, 26, STAGE_FRONT_Z - 8); stageGroup.add(lamp);
-  }
-  scene.add(stageGroup);
-
-  // 内场 + 看台 可点击块
-  const clickable = [];
-  const labelGroup = new THREE.Group(); scene.add(labelGroup);
-
-  function makeLabel(text, x, y, z, color){
-    const canvas = document.createElement('canvas'); canvas.width=128; canvas.height=64;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = 'rgba(11,14,26,0.85)'; ctx.roundRect(4,4,120,56,10); ctx.fill();
-    ctx.strokeStyle = '#'+color.toString(16).padStart(6,'0'); ctx.lineWidth=3; ctx.roundRect(4,4,120,56,10); ctx.stroke();
-    ctx.fillStyle = '#e7ecf5'; ctx.font='bold 32px -apple-system,PingFang SC';
-    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(text,64,34);
-    const tex = new THREE.CanvasTexture(canvas);
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent:true }));
-    sp.position.set(x, y+5, z); sp.scale.set(10,5,1);
-    labelGroup.add(sp);
-  }
-
-  Object.entries(FIELD_SECTIONS).forEach(([code, f])=>{
-    const t = TIERS[f.price];
-    const m = new THREE.Mesh(new THREE.BoxGeometry(18,1.2,18),
-      new THREE.MeshStandardMaterial({ color:t.color, roughness:0.7, transparent:true, opacity:0.88, emissive:t.color, emissiveIntensity:0.06 }));
-    m.position.set(f.x, 0.6, f.z);
-    m.userData = { code, price:f.price, cat:t.cat, color:t.color, floor:true, side:false, note:t.note, name:'内场 '+code+'区' };
-    scene.add(m); clickable.push(m);
-    makeLabel(code, f.x, 3, f.z, t.color);
+  fetch('./data/concerts.json').then(r=>r.json()).then(d=>{
+    DATA = d;
+    const cities = [...new Set(d.concerts.map(c=>c.city))].sort((a,b)=>a.localeCompare(b,'zh'));
+    cities.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; citySel.appendChild(o); });
+    document.getElementById('foot').innerHTML = '数据更新于 '+d.updated+' · 来源：'+d.source+'<br>座位几何为按真实场馆尺寸比例的示意还原，票价区间来自公开票务信息，仅供参考，请以官方为准。';
+    render(d.concerts);
+  }).catch(e=>{
+    grid.innerHTML = '<div class="empty">数据加载失败：'+e.message+'</div>';
   });
 
-  // 看台：只生成代表块，不画密集座椅（避免从座位看被前排遮挡）
-  STANDS.forEach(ring=>{
-    const total = ring.end - ring.start + 1;
-    const segN = Math.max(18, total);
-    const startAng = Math.PI * 0.75;
-    const span = Math.PI * 1.5;
-    for (let k=0;k<segN;k++){
-      const th = startAng - (k/(segN-1))*span;
-      if (Math.abs(th + Math.PI/2) < 0.32) continue; // 舞台正后方留空
-      const a = ring.a, b = ring.b;
-      const x = a*Math.cos(th), z = b*Math.sin(th);
-      const segLen = (2*Math.PI*((a+b)/2)/segN) * 0.82;
-      const side = Math.abs(Math.sin(th)) < 0.35; // x 接近 0 时为正面，|sin| 大时为两侧？
-      // 修正：cos(th)=0 -> x=0 是正面/背面；sin(th)=±1 是两侧。这里 stage 在 -z，所以正面是 th=-PI/2 附近（x=0, z=-b）。
-      // 侧后方判定：|sin(th)| 大（两侧）或 z 很正。
-      const isSide = Math.abs(Math.cos(th)) < 0.45 || z > 20;
-      const m = new THREE.Mesh(new THREE.BoxGeometry(segLen, ring.h, 6),
-        new THREE.MeshStandardMaterial({ color:ring.color, roughness:0.7, transparent:true, opacity:0.88, emissive:ring.color, emissiveIntensity:0.05 }));
-      m.position.set(x, ring.y + ring.h/2, z);
-      m.rotation.y = Math.PI/2 - th;
-      const idx = Math.round((k/segN) * (total-1));
-      const code = String(ring.start + idx);
-      m.userData = { code, price:ring.price, cat:'看台', color:ring.color, floor:false, side:isSide,
-        note: isSide ? SIDE_NOTE : TIERS[ring.price].note, name: ring.prefix+'区 '+code };
-      scene.add(m); clickable.push(m);
-      if (k % 3 === 0) makeLabel(code, x, ring.y + ring.h + 3, z, ring.color);
-    }
-  });
-
-  // 主席台
-  const vip = new THREE.Mesh(new THREE.BoxGeometry(10, 4, 16),
-    new THREE.MeshStandardMaterial({ color:0xcdd6ea, roughness:0.6 }));
-  vip.position.set(VIP_BOX.x, VIP_BOX.y, VIP_BOX.z); vip.rotation.y = 0.2;
-  vip.userData = { code:'主席台', price:VIP_BOX.price, cat:'看台', color:VIP_BOX.color, floor:false, side:false, note:VIP_BOX.note, name:'主席台' };
-  scene.add(vip); clickable.push(vip);
-  makeLabel('主席台', VIP_BOX.x, VIP_BOX.y+5, VIP_BOX.z, 0xcdd6ea);
-
-  // 看台外轮廓线（远处弱化，不遮挡视线）
-  const roofLine = new THREE.Mesh(new THREE.TorusGeometry((STADIUM_A+STADIUM_B)/2, 0.5, 6, 120),
-    new THREE.MeshBasicMaterial({ color:0x2a334d, transparent:true, opacity:0.35 }));
-  roofLine.rotation.x = Math.PI/2; roofLine.position.y = 42; roofLine.scale.set(1, STADIUM_B/STADIUM_A, 1);
-  scene.add(roofLine);
-
-  // ================= 控制与交互 =================
-  const cam = { radius:240, theta:Math.PI*0.12, phi:0.85, target:new THREE.Vector3(0,8,0), fov:PHONE_FOV };
-  let seatMode=false, lockedZoom=false;
-  const seatPos=new THREE.Vector3(), seatLook=new THREE.Vector3(0,8,-110), viewLook=new THREE.Vector3(0,8,-110);
-
-  function applyOverview(){
-    const r=cam.radius, t=cam.theta, p=cam.phi;
-    camera.position.set(cam.target.x+r*Math.sin(p)*Math.sin(t), cam.target.y+r*Math.cos(p), cam.target.z+r*Math.sin(p)*Math.cos(t));
-    camera.lookAt(cam.target);
-  }
-  applyOverview();
-
-  let dragging=false, moved=0, lx=0, ly=0;
-  const cv = renderer.domElement;
-  cv.addEventListener('mousedown', e=>{ dragging=true; moved=0; lx=e.clientX; ly=e.clientY; });
-  window.addEventListener('mouseup', e=>{ if(dragging && moved<5 && !seatMode) tryPick(e.clientX,e.clientY); dragging=false; });
-  window.addEventListener('mousemove', e=>{
-    if(!dragging) return; const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
-    if(seatMode){
-      // 座位模式下拖动=环顾四周，不改变位置
-      const forward = new THREE.Vector3().copy(seatLook).sub(seatPos).normalize();
-      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0,1,0)).normalize();
-      const up = new THREE.Vector3().crossVectors(right, forward).normalize();
-      forward.applyAxisAngle(up, -dx*0.003);
-      forward.applyAxisAngle(right, -dy*0.003);
-      seatLook.copy(seatPos).add(forward.multiplyScalar(seatLook.distanceTo(seatPos)));
-    } else {
-      cam.theta-=dx*0.004; cam.phi=Math.min(1.55,Math.max(0.12,cam.phi-dy*0.004));
-    }
-  });
-  cv.addEventListener('wheel', e=>{
-    if(seatMode){
-      if(lockedZoom) { e.preventDefault(); return; }
-      // 座位模式下也允许微调 FOV，但默认锁定为 1X
-      cam.fov = Math.min(90, Math.max(30, cam.fov + e.deltaY * 0.03));
-      camera.fov = cam.fov; camera.updateProjectionMatrix();
-    } else {
-      e.preventDefault(); cam.radius=Math.min(340,Math.max(110,cam.radius*(1+e.deltaY*0.001)));
-    }
-  }, {passive:false});
-  cv.addEventListener('touchstart', e=>{ dragging=true; moved=0; lx=e.touches[0].clientX; ly=e.touches[0].clientY; }, {passive:true});
-  cv.addEventListener('touchend', e=>{ if(dragging && moved<6 && !seatMode){ const t=e.changedTouches[0]; tryPick(t.clientX,t.clientY);} dragging=false; });
-  cv.addEventListener('touchmove', e=>{ if(!dragging) return; const dx=e.touches[0].clientX-lx, dy=e.touches[0].clientY-ly; lx=e.touches[0].clientX; ly=e.touches[0].clientY; moved+=Math.abs(dx)+Math.abs(dy);
-    if(seatMode){
-      const forward = new THREE.Vector3().copy(seatLook).sub(seatPos).normalize();
-      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0,1,0)).normalize();
-      const up = new THREE.Vector3().crossVectors(right, forward).normalize();
-      forward.applyAxisAngle(up, -dx*0.004);
-      forward.applyAxisAngle(right, -dy*0.004);
-      seatLook.copy(seatPos).add(forward.multiplyScalar(seatLook.distanceTo(seatPos)));
-    } else { cam.theta-=dx*0.004; cam.phi=Math.min(1.55,Math.max(0.12,cam.phi-dy*0.004)); }
-  }, {passive:true});
-
-  const ray = new THREE.Raycaster();
-  function tryPick(cx,cy){
-    const rect = cv.getBoundingClientRect();
-    const ndc = new THREE.Vector2(((cx-rect.left)/rect.width)*2-1, -((cy-rect.top)/rect.height)*2+1);
-    ray.setFromCamera(ndc, camera);
-    const hits = ray.intersectObjects(clickable, true);
-    if(hits.length){ let o=hits[0].object; while(o && !o.userData.price) o=o.parent; if(o&&o.userData.price) selectMesh(o); }
-  }
-
-  function selectByData(s, options={}){
-    seatMode = true;
-    const eyeY = s.floor ? 1.6 : s.y;
-    seatPos.set(s.x, eyeY, s.z);
-    const look = options.lookAt || { x:STAGE.x, y:STAGE.y, z:STAGE.z };
-    seatLook.set(look.x, look.y, look.z);
-    document.getElementById('returnBtn').style.display='block';
-    cam.fov = options.fov || PHONE_FOV; lockedZoom = options.lockZoom !== false;
-    camera.fov = cam.fov; camera.updateProjectionMatrix();
-    updatePanel(s, options.photo);
-  }
-
-  function selectMesh(m){ selectByData({ ...m.userData, x:m.position.x, y:m.position.y, z:m.position.z, floor:m.userData.floor }); }
-
-  function updatePanel(s, photoName){
-    const hex = '#'+s.color.toString(16).padStart(6,'0');
-    const b = document.getElementById('tierBadge');
-    b.textContent = s.cat+' '+s.price+'元'; b.style.background = hex;
-    document.getElementById('secName').textContent = s.name || s.code;
-    document.getElementById('secSub').textContent = s.side ? '侧面/可能视线不良' : (s.floor?'内场平视区':'看台俯视区');
-    document.getElementById('secPrice').textContent = '¥'+s.price;
-    const d = Math.round(Math.hypot(seatPos.x-STAGE.x, seatPos.y-STAGE.y, seatPos.z-STAGE.z));
-    document.getElementById('secDist').textContent = '约 '+d+' m';
-    document.getElementById('secFov').textContent = (lockedZoom ? '1X 主摄（' + Math.round(cam.fov) + '°）' : Math.round(cam.fov)+'°');
-    document.getElementById('secHeight').textContent = s.floor ? '平视（内场）' : (seatPos.y>25?'高俯视':(seatPos.y>15?'中俯视':'低俯视'));
-    document.getElementById('secAngle').textContent = s.side ? '侧面·倾斜' : '基本正对';
-    document.getElementById('viewBar').style.width = Math.min(100, Math.round(2000/d)) + '%';
-    const note = document.getElementById('secNote');
-    note.textContent = s.note; note.className = 'note' + (s.side ? ' warn' : '');
-    const thumb = document.getElementById('refThumb');
-    if (photoName) { thumb.src = './assets/'+photoName; thumb.classList.add('visible'); }
-    else { thumb.classList.remove('visible'); thumb.src=''; }
-  }
-
-  // 快速列表
-  function addBtn(container, label, code, color, photo){
-    const b = document.createElement('button'); b.className='sec-btn';
-    b.innerHTML = '<span class="dot" style="background:#'+color.toString(16).padStart(6,'0')+'"></span>'+label;
-    b.onclick = ()=>{ const s=resolveSection(code); if(!s) return; if(photo){ const p=PHOTOS[photo]; selectByData(s,{photo, fov:p?p.fov:PHONE_FOV, lockZoom:(p?p.fov:PHONE_FOV)===PHONE_FOV, lookAt:p?p.lookAt:null}); } else selectByData(s); };
-    container.appendChild(b);
-  }
-  const listRef = document.getElementById('listRef');
-  addBtn(listRef, '237区 18排（一倍距）', '237', TIERS[480].color, 'view-237.jpg');
-  addBtn(listRef, '211区 近景', '211', TIERS[580].color, 'view-211-close.jpg');
-  addBtn(listRef, '211区 0.5倍广角', '211', TIERS[580].color, 'view-211-wide.jpg');
-  addBtn(listRef, '看台侧后方', '316', TIERS[380].color, 'view-stand.jpg');
-
-  addBtn(document.getElementById('listField'), 'A1/A2 内场前区', 'A1', TIERS[1280].color);
-  addBtn(document.getElementById('listField'), 'A3/A4 内场前区', 'A3', TIERS[1280].color);
-  addBtn(document.getElementById('listField'), 'B1/B2 内场中区', 'B1', TIERS[980].color);
-  addBtn(document.getElementById('listField'), 'C1/C2 内场后区', 'C1', TIERS[780].color);
-  addBtn(document.getElementById('listStand'), '580 下层正对', '107', TIERS[580].color);
-  addBtn(document.getElementById('listStand'), '480 中层侧面', '208', TIERS[480].color);
-  addBtn(document.getElementById('listStand'), '380 上层最远', '316', TIERS[380].color);
-  addBtn(document.getElementById('listStand'), '主席台', '主席台', 0xcdd6ea);
-
-  // 搜索
-  function doSearch(){
-    const input = document.getElementById('seatInput');
-    const s = resolveSection(input.value);
-    if (!s) { alert('未找到该座位号，试试 A1 / 211 / 237 / 主席台'); return; }
-    selectByData(s); input.blur();
-  }
-  document.getElementById('searchBtn').onclick = doSearch;
-  document.getElementById('seatInput').addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
-
-  // 1X 镜切换
-  document.getElementById('zoomBtn').onclick = ()=>{
-    if (cam.fov === PHONE_FOV) {
-      cam.fov = 70; lockedZoom = false; document.getElementById('zoomBtn').classList.remove('active');
-    } else {
-      cam.fov = PHONE_FOV; lockedZoom = true; document.getElementById('zoomBtn').classList.add('active');
-      if (!seatMode) { selectByData(resolveSection('107')); return; }
-    }
-    camera.fov = cam.fov; camera.updateProjectionMatrix();
-    document.getElementById('secFov').textContent = lockedZoom ? '1X 主摄（'+PHONE_FOV+'°）' : Math.round(cam.fov)+'°';
-  };
-
-  // 参考照片选择
-  const photoSelect = document.getElementById('photoSelect');
-  photoSelect.addEventListener('change', ()=>{
-    const name = photoSelect.value;
-    if (!name) return;
-    const p = PHOTOS[name];
-    if (!p) return;
-    const s = resolveSection(p.code);
-    if (s) selectByData(s, { photo: name, fov: p.fov, lockZoom: p.fov === PHONE_FOV, lookAt: p.lookAt });
-  });
-
-  document.getElementById('returnBtn').onclick = ()=>{
-    seatMode=false; cam.radius=240; cam.theta=Math.PI*0.12; cam.phi=0.85; cam.fov=PHONE_FOV; lockedZoom=false;
-    camera.fov = cam.fov; camera.updateProjectionMatrix();
-    document.getElementById('returnBtn').style.display='none';
-    document.getElementById('tierBadge').textContent='—'; document.getElementById('tierBadge').style.background='#444';
-    document.getElementById('secName').textContent='点击场馆里的看台';
-    document.getElementById('secSub').textContent='或输入座位号查看';
-    document.getElementById('secPrice').textContent='—';
-    document.getElementById('secDist').textContent='—';
-    document.getElementById('secFov').textContent='—';
-    document.getElementById('secHeight').textContent='—';
-    document.getElementById('secAngle').textContent='—';
-    document.getElementById('viewBar').style.width='0%';
-    document.getElementById('refThumb').classList.remove('visible'); document.getElementById('refThumb').src='';
-    const note=document.getElementById('secNote'); note.textContent='输入座位号（如 A1、211、237、主席台）或点击场馆区域切换第一视角。拖动旋转、滚轮缩放。'; note.className='note';
-  };
-
-  // 真实照片对照
-  const compareLayer = document.getElementById('compareLayer');
-  const compareControls = document.getElementById('compareControls');
-  const compareImg = document.getElementById('compareImg');
-  const opacityRange = document.getElementById('opacityRange');
-  let compareOn = false;
-  function setCompare(on){
-    compareOn = on;
-    compareLayer.style.display = on ? 'block' : 'none';
-    compareControls.style.display = on ? 'block' : 'none';
-    document.getElementById('compareBtn').textContent = on ? '退出对照' : '对照照片';
-    if (on) { compareImg.style.opacity = opacityRange.value/100; }
-  }
-  function setComparePhoto(name){
-    if (!name) name = 'view-237.jpg';
-    compareImg.src = './assets/'+name;
-    const p = PHOTOS[name];
-    if (p && opacityRange.value > 50) opacityRange.value = 45; // 半透明默认
-    if (compareOn) compareImg.style.opacity = opacityRange.value/100;
-  }
-  document.getElementById('compareBtn').onclick = ()=>{
-    if (!compareOn) { setComparePhoto(photoSelect.value || 'view-237.jpg'); setCompare(true); }
-    else setCompare(false);
-  };
-  photoSelect.addEventListener('change', ()=>{ setComparePhoto(photoSelect.value || 'view-237.jpg'); });
-  document.getElementById('closeCompare').onclick = ()=> setCompare(false);
-  opacityRange.oninput = ()=>{ if(compareOn) compareImg.style.opacity = opacityRange.value/100; };
-
-  // 官方座位图弹层
-  const mapModal = document.getElementById('mapModal');
-  document.getElementById('mapBtn').onclick = ()=> mapModal.style.display = 'flex';
-  document.getElementById('closeMap').onclick = ()=> mapModal.style.display = 'none';
-  mapModal.onclick = e=>{ if(e.target===mapModal) mapModal.style.display='none'; };
-
-  // 动画
-  function animate(){
-    requestAnimationFrame(animate);
-    if(seatMode){
-      camera.position.lerp(seatPos, 0.08);
-      viewLook.lerp(seatLook, 0.08);
-      camera.lookAt(viewLook);
-    } else {
-      applyOverview();
-    }
-    const t=performance.now()*0.001;
-    p1.intensity=1.1+Math.sin(t*3)*0.3; p2.intensity=1.1+Math.cos(t*2.3)*0.3;
-    labelGroup.visible = !seatMode;
-    renderer.render(scene,camera);
-  }
-  animate();
-  window.addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
-}
-</script>
+  search.addEventListener('input', applyFilter);
+  citySel.addEventListener('change', applyFilter);
+  </script>
 </body>
 </html>
